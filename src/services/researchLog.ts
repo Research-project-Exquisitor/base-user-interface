@@ -3,6 +3,7 @@
 import type { ClientLogEvent, EventTarget, EventType } from '@/types/logEvent'
 import { getSessionId, isRecording, mock, post } from './http'
 import { persistSequence, storedSequence } from './recordingStorage'
+import { currentInput } from './inputLog'
 
 let sequenceSession = ''
 let nextSequence = 0
@@ -30,6 +31,7 @@ export function recordResearchEvent(
     time: { client: Date.now() },
     sequence: nextSequence++,
     request_id: requestId,
+    input: currentInput(), // the press that caused it (D40)
     session_id: session,
     event_id: crypto.randomUUID(),
     v: 1,

@@ -5,7 +5,7 @@
     <v-card>
       <v-card-title class="d-flex align-center justify-space-between">
         <div class="text-subtitle-1 font-weight-bold">Advanced Search</div>
-        <v-btn icon variant="text" @click="close">
+        <v-btn icon variant="text" data-eid="adv_search_close_btn" @click="close">
           <v-icon>mdi-close</v-icon>
         </v-btn>
       </v-card-title>
@@ -292,8 +292,9 @@
 
       <v-card-actions>
         <v-spacer />
-        <v-btn variant="text" @click="close">Cancel</v-btn>
+        <v-btn variant="text" data-eid="adv_search_cancel_btn" @click="close">Cancel</v-btn>
         <v-btn
+         data-eid="adv_search_submit_btn"
          color="primary"
          variant="flat"
          @click="search"

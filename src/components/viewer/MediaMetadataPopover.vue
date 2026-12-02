@@ -81,7 +81,7 @@
            v-if="hasVideoMeta"
            :data-eid="eid('panel_video')"
           >
-            <v-expansion-panel-title>Video Information</v-expansion-panel-title>
+            <v-expansion-panel-title :data-eid="eid('panel_video_title')">Video Information</v-expansion-panel-title>
             <v-expansion-panel-text>
               <v-row dense>
                 <template v-for="k in videoKeys" :key="k">
@@ -118,7 +118,7 @@
            v-if="hasItemMeta"
            :data-eid="eid('panel_shot')"
           >
-            <v-expansion-panel-title>Shot Information</v-expansion-panel-title>
+            <v-expansion-panel-title :data-eid="eid('panel_shot_title')">Shot Information</v-expansion-panel-title>
             <v-expansion-panel-text>
               <v-row dense>
                 <template v-for="k in shotKeys" :key="k">
@@ -155,7 +155,7 @@
            v-if="hasItemMeta && moreKeys.length > 0"
            :data-eid="eid('panel_more')"
           >
-            <v-expansion-panel-title>More</v-expansion-panel-title>
+            <v-expansion-panel-title :data-eid="eid('panel_more_title')">More</v-expansion-panel-title>
             <v-expansion-panel-text>
               <v-row dense>
                 <template v-for="k in moreKeys" :key="k">

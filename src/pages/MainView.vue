@@ -116,7 +116,7 @@
         <pre style="font-size:0.72rem;white-space:pre-wrap;word-break:break-all;margin-top:4px">{{ errorStore.detail }}</pre>
       </details>
       <template #actions>
-        <v-btn variant="text" @click="errorStore.dismiss()">Dismiss</v-btn>
+        <v-btn variant="text" data-eid="error_snackbar_dismiss_btn" @click="errorStore.dismiss()">Dismiss</v-btn>
       </template>
     </v-snackbar>
 
@@ -136,7 +136,7 @@
         </div>
       </div>
       <template #actions>
-        <v-btn variant="text" icon="mdi-close" @click="submissionStore.dismiss()" />
+        <v-btn variant="text" icon="mdi-close" data-eid="submission_snackbar_close_btn" @click="submissionStore.dismiss()" />
       </template>
     </v-snackbar>
   </template>
