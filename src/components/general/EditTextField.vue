@@ -8,13 +8,13 @@
   v-model="field"
   >
     <template v-slot:append-inner>
-      <v-icon v-if="!editText" @click="toggleEditText">
+      <v-icon v-if="!editText" :data-eid="partEid('edit')" @click="toggleEditText">
         mdi-square-edit-outline
       </v-icon>
       <template v-else>
-        <v-icon color="success" @click="textChanged" icon="mdi-check-circle-outline"/>
+        <v-icon color="success" :data-eid="partEid('save')" @click="textChanged" icon="mdi-check-circle-outline"/>
         <v-divider class="opacity-0" :thickness="5" vertical></v-divider>
-        <v-icon color="error" @click="resetText" icon="mdi-close-circle-outline"/>
+        <v-icon color="error" :data-eid="partEid('reset')" @click="resetText" icon="mdi-close-circle-outline"/>
       </template>
     </template>
   </v-text-field>
@@ -22,7 +22,7 @@
 
 
 <script setup lang="ts">
-import { ref } from 'vue';
+import { ref, useAttrs } from 'vue';
 
 interface Props {
   text: string
@@ -30,6 +30,9 @@ interface Props {
   textColor?: string
 }
 const props = defineProps<Props>()
+// The parent's data-eid falls through to the text field; its icons are named after it
+const attrs = useAttrs()
+const partEid = (part: string) => attrs['data-eid'] ? `${attrs['data-eid']}_${part}` : undefined
   let field = props.text
   
   const editText = ref(false)

@@ -12,6 +12,13 @@ export interface EventTime {
 
 export interface ClientEventTime { client: number; server?: null }
 
+export interface InputCause {
+  n: number
+  type: "click" | "dblclick" | "contextmenu" | "keydown" | "input" | "change"
+  eid: string | null
+  modifiers?: Array<"Shift" | "Control" | "Alt" | "Meta"> | null
+}
+
 export interface LogEvent {
   type: "session_start" | "session_end" | "page_load" | "page_unload" | "text_input" | "query_submission" | "query_execution" | "query_response_received" | "result_state" | "result_click" | "hover" | "scroll" | "relevance_label" | "display_change" | "visibility_change" | "filter_change" | "video_play" | "video_seek" | "back_navigation" | "answer_submission" | "error"
   target: "session" | "search" | "result" | "results" | "filter" | "video" | "answer"
@@ -19,6 +26,7 @@ export interface LogEvent {
   time: EventTime
   sequence: number
   request_id?: string | null
+  input?: InputCause | null
   session_id: string
   user_id?: string | null
   task_id?: string | null
@@ -34,6 +42,7 @@ export interface ClientLogEvent {
   time: ClientEventTime
   sequence: number
   request_id?: string | null
+  input?: InputCause | null
   session_id: string
   user_id?: string | null
   task_id?: string | null

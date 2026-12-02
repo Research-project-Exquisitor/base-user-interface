@@ -17,7 +17,7 @@
           Settings
         </div>
 
-        <v-btn icon variant="text" @click="dialog = false">
+        <v-btn icon variant="text" data-eid="close_settings_form_btn" @click="dialog = false">
           <v-icon>mdi-close</v-icon>
         </v-btn>
       </v-card-title>
@@ -26,9 +26,9 @@
 
       <v-card-text>
         <v-tabs v-model="tab" density="comfortable">
-          <v-tab value="general">General</v-tab>
-          <v-tab value="model">Model</v-tab>
-          <v-tab v-if="appStore.evaluations.length > 0" value="competition">Competition</v-tab>
+          <v-tab value="general" data-eid="settings_tab_general">General</v-tab>
+          <v-tab value="model" data-eid="settings_tab_model">Model</v-tab>
+          <v-tab v-if="appStore.evaluations.length > 0" value="competition" data-eid="settings_tab_competition">Competition</v-tab>
         </v-tabs>
 
         <v-divider class="my-3" />
@@ -41,6 +41,7 @@
             <div class="d-flex flex-wrap ga-3 align-center mb-5">
               <v-select
                v-model="appStore.themeId"
+               data-eid="settings_theme_preset_select"
                :items="themePresets"
                label="Theme preset"
                variant="outlined"
@@ -56,6 +57,7 @@
             </div>
             <v-slider
              v-model="appStore.globalThumbSize"
+             data-eid="settings_thumb_size_slider"
              :min="120"
              :max="320"
              :step="10"

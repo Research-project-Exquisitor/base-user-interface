@@ -22,6 +22,7 @@ import { createApp } from 'vue'
 import { useErrorStore } from '@/stores/error'
 import { HttpError } from '@/services/http'
 import { installPageStateLogging } from '@/services/pageState'
+import { installInputLogging } from '@/services/inputLog'
 import { installScrollLogging } from '@/services/scrollLog'
 import { installNavigationLogging } from '@/services/navigationLog'
 import { installRecording } from '@/services/recording'
@@ -50,6 +51,7 @@ app.config.errorHandler = (err) => {
 }
 
 installPageStateLogging()
+installInputLogging()
 installScrollLogging()
 installNavigationLogging(router)
 installRecording()

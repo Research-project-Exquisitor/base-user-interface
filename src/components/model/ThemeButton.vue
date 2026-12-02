@@ -52,7 +52,7 @@
 
         <v-card-actions class="px-4 py-3">
           <v-spacer />
-          <v-btn variant="outlined" size="small" @click="menuOpen = false">
+          <v-btn variant="outlined" size="small" :data-eid="`theme_close_btn_${modelId}`" @click="menuOpen = false">
             Close
           </v-btn>
         </v-card-actions>

@@ -33,7 +33,7 @@
           Yes
         </v-btn>
         <v-divider class="no-bg clr-transparent" :thickness="20" vertical />
-        <v-btn class="close" @click="showDialog=false">No</v-btn>
+        <v-btn class="close" :data-eid="'cancel_delete_btn_' + id.toString()" @click="showDialog=false">No</v-btn>
       </v-card-actions>
     </v-card>
   </v-dialog>
